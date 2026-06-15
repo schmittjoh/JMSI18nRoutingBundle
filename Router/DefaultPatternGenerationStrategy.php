@@ -4,7 +4,6 @@ namespace JMS\I18nRoutingBundle\Router;
 
 use Symfony\Component\Routing\RouteCollection;
 use Symfony\Component\Translation\LoggingTranslator;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Translation\TranslatorBagInterface;
 use Symfony\Component\Routing\Route;
 
@@ -27,7 +26,13 @@ class DefaultPatternGenerationStrategy implements PatternGenerationStrategyInter
     private $cacheDir;
     private $defaultLocale;
 
-    public function __construct($strategy, TranslatorInterface $translator, array $locales, $cacheDir, $translationDomain = 'routes', $defaultLocale = 'en')
+    // NOTE: $translator is intentionally not type-hinted. Across the supported
+    // Symfony versions a translator may implement either the legacy
+    // Symfony\Component\Translation\TranslatorInterface or the newer
+    // Symfony\Contracts\Translation\TranslatorInterface (and on Symfony 3.4 both
+    // interfaces coexist as distinct types). The class only relies on trans()
+    // and getCatalogue(), which it duck-types below, so any translator is fine.
+    public function __construct($strategy, $translator, array $locales, $cacheDir, $translationDomain = 'routes', $defaultLocale = 'en')
     {
         $this->strategy = $strategy;
         $this->translator = $translator;
