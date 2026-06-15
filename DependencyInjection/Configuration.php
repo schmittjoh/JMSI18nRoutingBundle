@@ -26,9 +26,16 @@ final class Configuration implements ConfigurationInterface
 {
     public function getConfigTreeBuilder()
     {
-        $tb = new TreeBuilder('jms_i18n_routing');
-
-        $root = $tb->getRootNode();
+        // Symfony >= 4.2 builds the root through the constructor + getRootNode().
+        // Symfony 3.4 has neither: the constructor takes no name and the root is
+        // created with root(). We support both transparently.
+        if (method_exists(TreeBuilder::class, 'getRootNode')) {
+            $tb = new TreeBuilder('jms_i18n_routing');
+            $root = $tb->getRootNode();
+        } else {
+            $tb = new TreeBuilder();
+            $root = $tb->root('jms_i18n_routing');
+        }
         $root
             ->fixXmlConfig('host')
                 ->validate()
