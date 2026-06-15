@@ -17,18 +17,26 @@
     ],
     "require": {
         "php": ">=7.3",
-        "symfony/framework-bundle": ">=4.4"
+        "symfony/framework-bundle": "^3.0|^4.0",
+        "symfony/config": "^3.0|^4.0",
+        "symfony/dependency-injection": "^3.0|^4.0",
+        "symfony/http-foundation": "^3.0|^4.0",
+        "symfony/http-kernel": "^3.0|^4.0",
+        "symfony/routing": "^3.0|^4.0",
+        "symfony/translation": "^3.0|^4.0"
     },
     "require-dev": {
         "sensio/framework-extra-bundle": "*",
-        "symfony/symfony": "^4.4|^5.0",
+        "symfony/twig-bundle": "^3.0|^4.0",
+        "symfony/filesystem": "^3.0|^4.0",
         "phpunit/phpunit": "^8.0|^9.0"
     },
     "suggest": {
         "jms/translation-bundle": "If you want to use the RouteTranslation extractor"
     },
     "autoload": {
-        "psr-0": { "JMS\\I18nRoutingBundle": "" }
+        "psr-0": { "JMS\\I18nRoutingBundle": "" },
+        "files": [ "compat.php" ]
     },
     "target-dir": "JMS/I18nRoutingBundle"
 }
